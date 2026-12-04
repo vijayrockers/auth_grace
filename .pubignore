@@ -27,3 +27,7 @@ ios/.symlinks/
 ios/Pods/
 ios/Flutter/Flutter.framework
 ios/Flutter/Flutter.podspec
+
+
+# Local planning docs (not part of the package)
+docs/
