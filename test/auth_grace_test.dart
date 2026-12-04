@@ -255,6 +255,14 @@ void main() {
       expect(calls, isNot(contains('isWithinGracePeriod')));
     });
 
+    test('prompts when gracePeriodSeconds is 0', () async {
+      _mockChannels(isWithinGracePeriod: true, localAuthResult: false);
+      final result = await AuthGrace(
+        options: const AuthGraceOptions(gracePeriodSeconds: 0),
+      ).authenticate();
+      expect(result.status, AuthStatus.failed);
+    });
+
     test('returns notAvailable when device has no biometrics', () async {
       _mockChannels(
         isWithinGracePeriod: false,
@@ -292,6 +300,16 @@ void main() {
       final result = await AuthGrace().isWithinGracePeriod();
       expect(result, false);
     });
+
+    for (final seconds in [0, -1]) {
+      test('returns false when gracePeriodSeconds is $seconds', () async {
+        _mockChannels(isWithinGracePeriod: true);
+        final result = await AuthGrace(
+          options: AuthGraceOptions(gracePeriodSeconds: seconds),
+        ).isWithinGracePeriod();
+        expect(result, false);
+      });
+    }
   });
 
   // ─── AuthGrace.isHardwareBacked() ────────────────────────────────────────

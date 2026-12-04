@@ -151,6 +151,11 @@ class AuthGrace {
   /// Use this to conditionally show a lock overlay before calling
   /// [authenticate].
   Future<bool> isWithinGracePeriod() async {
+    // A window of zero or less means there is no grace period. The native side
+    // must not be asked: Android reads a 0 second key as "authenticate on every
+    // use", which passes the Keystore check without any authentication.
+    if (options.gracePeriodSeconds <= 0) return false;
+
     return await _invokeMethod<bool>('isWithinGracePeriod', {
           'gracePeriodSeconds': options.gracePeriodSeconds,
           'keyName': options.keyName,
