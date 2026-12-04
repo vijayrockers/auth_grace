@@ -33,6 +33,19 @@ Keystore time-bound AES key (Trusted Execution Environment).
 **iOS** — grace period is approximated via a Keychain timestamp recorded after
 every successful `local_auth` prompt.
 
+### Face unlock on Android
+
+The Android grace period is opened only by a **Class 3 (strong)** biometric or
+by the device PIN, pattern or password. Many Android phones rate face unlock
+below Class 3. On those phones:
+
+- Unlocking the phone by face does not start the grace period, so
+  `authenticate()` shows a prompt.
+- Passing that prompt with the same face can return `AuthStatus.success`, but
+  does not start the grace period either. The next call prompts again.
+
+The class depends on the phone and its sensor, not only on the Android version.
+
 ---
 
 ## Features
@@ -57,7 +70,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  auth_grace: ^0.0.6
+  auth_grace: ^0.0.8
 ```
 
 Then run:
@@ -132,6 +145,10 @@ if (result.isSuccess) {
 ```
 
 ### Strict mode — always prompt (payments)
+
+> **Note:** strict mode always shows a prompt, but it does not require a strong
+> biometric. On Android, `local_auth` also accepts Class 2 biometrics such as
+> many face unlock sensors, even with `allowDeviceCredential: false`.
 
 ```dart
 final paymentAuth = AuthGrace(
