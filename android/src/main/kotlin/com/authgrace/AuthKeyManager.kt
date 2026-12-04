@@ -2,6 +2,7 @@ package com.authgrace
 
 import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyInfo
 import android.security.keystore.KeyProperties
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.UserNotAuthenticatedException
@@ -9,6 +10,7 @@ import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import javax.crypto.SecretKeyFactory
 
 object AuthKeyManager {
 
@@ -55,6 +57,11 @@ object AuthKeyManager {
 
             val key = keyStore.getKey(keyName, null) as? SecretKey ?: return false
 
+            // A key without a time window is authorised per use, so cipher.init
+            // below would succeed even though nobody has authenticated. This
+            // happens when another instance generated this key with 0 seconds.
+            if (validitySeconds(key) <= 0) return false
+
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.ENCRYPT_MODE, key)
 
@@ -73,6 +80,12 @@ object AuthKeyManager {
         } catch (e: Exception) {
             false
         }
+    }
+
+    private fun validitySeconds(key: SecretKey): Int {
+        val factory = SecretKeyFactory.getInstance(key.algorithm, KEYSTORE_PROVIDER)
+        val info = factory.getKeySpec(key, KeyInfo::class.java) as KeyInfo
+        return info.userAuthenticationValidityDurationSeconds
     }
 
     fun keyExists(keyName: String = DEFAULT_KEY_NAME): Boolean {
