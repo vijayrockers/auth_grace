@@ -51,7 +51,7 @@ class AuthGrace {
   /// [options] defaults to [AuthGraceOptions] with a 30-second grace window.
   /// Call [init] before the first [authenticate] call.
   AuthGrace({AuthGraceOptions? options})
-      : options = options ?? const AuthGraceOptions();
+    : options = options ?? const AuthGraceOptions();
 
   /// Initialises the plugin.
   ///

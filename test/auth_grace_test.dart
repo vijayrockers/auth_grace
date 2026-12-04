@@ -17,39 +17,39 @@ void _mockChannels({
 }) {
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(_authGraceChannel, (call) async {
-    switch (call.method) {
-      case 'generateKey':
-        return true;
-      case 'keyExists':
-        return keyExists;
-      case 'isWithinGracePeriod':
-        return isWithinGracePeriod;
-      case 'deleteKey':
-        return true;
-      case 'isHardwareBacked':
-        return isHardwareBacked;
-      case 'markAuthenticated':
-        return true;
-      default:
-        return null;
-    }
-  });
+        switch (call.method) {
+          case 'generateKey':
+            return true;
+          case 'keyExists':
+            return keyExists;
+          case 'isWithinGracePeriod':
+            return isWithinGracePeriod;
+          case 'deleteKey':
+            return true;
+          case 'isHardwareBacked':
+            return isHardwareBacked;
+          case 'markAuthenticated':
+            return true;
+          default:
+            return null;
+        }
+      });
 
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(_localAuthChannel, (call) async {
-    switch (call.method) {
-      case 'authenticate':
-        return localAuthResult;
-      case 'isDeviceSupported':
-        return isDeviceSupported;
-      case 'canCheckBiometrics':
-        return canCheckBiometrics;
-      case 'getAvailableBiometrics':
-        return canCheckBiometrics ? <String>['fingerprint'] : <String>[];
-      default:
-        return null;
-    }
-  });
+        switch (call.method) {
+          case 'authenticate':
+            return localAuthResult;
+          case 'isDeviceSupported':
+            return isDeviceSupported;
+          case 'canCheckBiometrics':
+            return canCheckBiometrics;
+          case 'getAvailableBiometrics':
+            return canCheckBiometrics ? <String>['fingerprint'] : <String>[];
+          default:
+            return null;
+        }
+      });
 }
 
 void _clearMocks() {
@@ -170,9 +170,9 @@ void main() {
       final calls = <String>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_authGraceChannel, (call) async {
-        calls.add(call.method);
-        return true;
-      });
+            calls.add(call.method);
+            return true;
+          });
 
       await AuthGrace().init();
       expect(calls, contains('generateKey'));
@@ -182,9 +182,9 @@ void main() {
       MethodCall? captured;
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_authGraceChannel, (call) async {
-        captured = call;
-        return true;
-      });
+            captured = call;
+            return true;
+          });
 
       await AuthGrace(
         options: const AuthGraceOptions(gracePeriodSeconds: 15),
@@ -198,9 +198,9 @@ void main() {
       MethodCall? captured;
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_authGraceChannel, (call) async {
-        captured = call;
-        return true;
-      });
+            captured = call;
+            return true;
+          });
 
       await AuthGrace(
         options: const AuthGraceOptions(keyName: 'com.test.key'),
@@ -237,16 +237,16 @@ void main() {
       final calls = <String>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_authGraceChannel, (call) async {
-        calls.add(call.method);
-        return false;
-      });
+            calls.add(call.method);
+            return false;
+          });
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_localAuthChannel, (call) async {
-        if (call.method == 'isDeviceSupported') return true;
-        if (call.method == 'canCheckBiometrics') return true;
-        if (call.method == 'authenticate') return true;
-        return null;
-      });
+            if (call.method == 'isDeviceSupported') return true;
+            if (call.method == 'canCheckBiometrics') return true;
+            if (call.method == 'authenticate') return true;
+            return null;
+          });
 
       await AuthGrace(
         options: const AuthGraceOptions(alwaysRequire: true),
@@ -315,9 +315,9 @@ void main() {
       final calls = <String>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_authGraceChannel, (call) async {
-        calls.add(call.method);
-        return true;
-      });
+            calls.add(call.method);
+            return true;
+          });
 
       await AuthGrace().reset();
       expect(calls, contains('deleteKey'));
@@ -327,9 +327,9 @@ void main() {
       MethodCall? captured;
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(_authGraceChannel, (call) async {
-        if (call.method == 'deleteKey') captured = call;
-        return true;
-      });
+            if (call.method == 'deleteKey') captured = call;
+            return true;
+          });
 
       await AuthGrace(
         options: const AuthGraceOptions(keyName: 'com.test.key'),

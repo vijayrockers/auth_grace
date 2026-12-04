@@ -112,8 +112,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final progress =
-        _gracePeriodSeconds > 0 ? _countdown / _gracePeriodSeconds : 0.0;
+    final progress = _gracePeriodSeconds > 0
+        ? _countdown / _gracePeriodSeconds
+        : 0.0;
 
     return Scaffold(
       appBar: AppBar(title: const Text('auth_grace example')),
