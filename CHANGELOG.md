@@ -1,3 +1,9 @@
+## 0.0.8
+
+* Added `AuthGraceBuilder` widget, which calls `authenticate()` on mount and again when the app resumes.
+* Security fix: `gracePeriodSeconds: 0` (or less) no longer skips the authentication prompt. On Android a 0 second key passed the grace period check without any authentication.
+* README: Documented how Android face unlock affects the grace period and strict mode.
+
 ## 0.0.6
 
 * Added `persistAcrossBackgrounding` option to `AuthGraceOptions` — controls whether the biometric prompt stays visible when the app is backgrounded mid-auth. Defaults to `true`.
